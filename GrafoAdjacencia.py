@@ -10,12 +10,12 @@ def contador(t):
 
 def criar_grafo():
     """
-    Retorna um novo grafo vazio.
+    Retorna um novo grafo vazio. (V1, V2)
     Passos:
     1. Criar um dicionário vazio: {}
     2. Retornar o dicionário (representa o grafo)
     """
-    # como seria, exemplo: {"V1": ["V1", "V2"], "model": "Mustang", "year": 1964}
+    # como seria, exemplo: {"V1": ["V1", "V2"]}
     grafo_vazio = {}
     print("\nCriando um novo grafo...\n")
     contador(2)

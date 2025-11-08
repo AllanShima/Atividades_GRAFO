@@ -37,8 +37,6 @@ def inserir_vertice(matriz, vertices, vertice):
     print(f"Vertice {vertice} inserida com sucesso")
 
 
-
-
 def inserir_aresta(matriz, vertices, origem, destino, nao_direcionado=False):
     """
     Adiciona uma aresta entre dois vértices.
