@@ -11,8 +11,6 @@ def criar_grafo():
     arestas = []
     return vertices, arestas
 
-
-
 def inserir_vertice(vertices, vertice):
     """
     Adiciona um novo vértice no grafo.
