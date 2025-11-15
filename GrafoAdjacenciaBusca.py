@@ -295,7 +295,7 @@ def percurso_valido(grafo, caminho):
     else:
         print("Grafo não existente/vazio!")
 
-def busca_largura(vertice_inicial, nao_direcional, grafo):
+def busca_largura(vertice_inicial, grafo):
     fila = []
     # 1. Inserir o vértice inicial na fila
     fila.append(vertice_inicial)
@@ -322,6 +322,55 @@ def busca_largura(vertice_inicial, nao_direcional, grafo):
     # 4. Retornar Visitados
     return visitados
 
+# ------------------------------ Menor Caminho BFS --------------
+
+def retornar_caminho_bfs(vertice_destino, pais):
+    # Percorre ao contrário, do destino até o onde o pai se torna none (inicial)
+    caminho = []
+    temp = vertice_destino
+
+    while temp != None:
+        caminho.append(temp)
+        temp = pais[temp]
+
+    caminho.reverse()
+    return caminho
+
+def menor_caminho_bfs(vertice_inicial, vertice_destino, grafo):
+    fila = []
+    pais = {}
+    pais[vertice_inicial] = None # O vértice inicial não tem pai
+    # 1. Inserir o vértice inicial na fila
+    fila.append(vertice_inicial)
+    # 2. Iniciar a lista de visitados vazia
+    visitados = []
+    # 3. Enquanto a fila não estiver vazia:
+    while(len(fila) > 0):
+        # a. Retirar o primeiro vértice da fila
+        temp = fila[0]
+        visitados.append(fila[0])
+
+        if temp == vertice_destino:
+            # Se encontrou o destino, retorna o caminho
+            return retornar_caminho_bfs(vertice_destino, pais)
+
+        # b. Marcar vértice como visitado
+        del fila[0]
+        # c. Obter os vizinhos do vértice
+        if temp in grafo:
+            # d. Para cada vizinho:
+            for aresta in grafo[temp]:
+                vizinho = aresta[1]
+                # i. Verificar se o vizinho não está na fila
+                # ii. Verificar se o vizinho já não foi visitado
+                if (not vizinho in fila) and (not vizinho in visitados):
+                    # iii. Adicionar o vizinho na Fila
+                    fila.append(vizinho)
+                    pais[vizinho] = temp
+
+    # 4. Retornar nenhum caminho se não tiver encontrado
+    return "Caminho não encontrado..."
+
 def main():
     """
     Crie um menu onde seja possível escolher qual ação deseja realizar
@@ -336,7 +385,7 @@ def main():
     nao_direcional = False
     while botao != 0:
         print(
-            "Menu: \n"
+            "\nMenu: \n"
             "0 - Sair \n"
             "1 - Criar o Grafo \n"
             "2 - Mostrar o grafo \n"
@@ -348,7 +397,8 @@ def main():
             "8 - Existe aresta?\n"
             "9 - Grau de cada vértice\n"
             "10 - Validar Percurso\n"
-            "11 - Busca em Largura\n"
+            "11 - Busca em Largura (Passar por todos)\n"
+            "12 - Busca em Largura (Pegar o menor caminho)"
         )
         botao = int(input("Insira um valor correspondente do menu: "))
         
@@ -410,8 +460,13 @@ def main():
                     print("\nPercurso não é válido!\n")
                     contador(2)
             case 11:
-                vertice_inicial = input("Digite o vértice inicial pra inicializar a busca: ")
+                vertice_inicial = input("\nDigite o vértice inicial pra inicializar a busca: ")
                 print(busca_largura(vertice_inicial, novo_grafo))
+                contador(2)
+            case 12:
+                vertice_inicial = input("\nDigite o vértice inicial: ")
+                vertice_destino = input("\nDigite o vértice destino: ")
+                print(menor_caminho_bfs(vertice_inicial, vertice_destino, novo_grafo))
                 contador(2)
             case _:
                 print("Não há valor correspondente, tente novamente...")
